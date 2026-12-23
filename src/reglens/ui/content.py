@@ -8,6 +8,6 @@ EXAMPLES = [
     "What is the minimum number of obligor grades for a corporate rating system?",
     "Can a bank use own LGD estimates for a large corporate under A-IRB?",
     "How long is the probation period after distressed restructuring?",
-    "What happens to downturn LGD if no downturn can be observed in the bank's data?",
+    "What maturity applies under the foundation IRB approach?",
     "What output floor factor applies in 2026?",
 ]

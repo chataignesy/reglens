@@ -1,0 +1,74 @@
+{
+  "ai-act-consolidated": {
+    "as_of": "2027-01-01",
+    "bytes": 851286,
+    "celex": "02024R1689-20260727",
+    "file": "data/raw/ai-act-consolidated/02024R1689-20260727.xhtml",
+    "retrieved": "2026-12-23",
+    "sha256": "5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715",
+    "url": "https://publications.europa.eu/resource/celex/02024R1689-20260727"
+  },
+  "crd-consolidated": {
+    "as_of": "2027-01-01",
+    "bytes": 1630112,
+    "celex": "02013L0036-20260711",
+    "file": "data/raw/crd-consolidated/02013L0036-20260711.xhtml",
+    "retrieved": "2026-12-23",
+    "sha256": "3bac9c23eca72fbee031950fa6fad797e455f3fbfed99fff5c11013fcdad6c7f",
+    "url": "https://publications.europa.eu/resource/celex/02013L0036-20260711"
+  },
+  "eba-gl-ecl": {
+    "as_of": "2027-01-01",
+    "bytes": 545726,
+    "celex": null,
+    "file": "data/raw/eba-gl-ecl/eba-gl-ecl.pdf",
+    "retrieved": "2026-12-23",
+    "sha256": "288cf3948e3a8de6f690255582787d55e91f231a130c25110061d5919da2f1c8",
+    "url": "https://www.eba.europa.eu/documents/10180/1965596/Guidelines+on+Accounting+for+ECL+%28EBA-GL-2017-06%29_EN.pdf/8a9a9df0-a0cc-406e-a781-7d4fb753495d"
+  },
+  "eba-gl-internal-governance": {
+    "as_of": "2027-01-01",
+    "bytes": 1183518,
+    "celex": null,
+    "file": "data/raw/eba-gl-internal-governance/eba-gl-internal-governance.pdf",
+    "retrieved": "2026-12-23",
+    "sha256": "ce3bcac47f74a937feb2a45f86a411347630b7317e69fab7046404504b537b5c",
+    "url": "https://www.eba.europa.eu/sites/default/files/2026-11/3c8b1810-c335-499a-803f-6d795ce3d196/Final%20report%20on%20Guidelines%20on%20internal%20governance.pdf"
+  },
+  "eba-gl-internal-governance-2021": {
+    "as_of": "2027-01-01",
+    "bytes": 933921,
+    "celex": null,
+    "file": "data/raw/eba-gl-internal-governance-2021/eba-gl-internal-governance-2021.pdf",
+    "retrieved": "2026-12-23",
+    "sha256": "1529fbe9d55b5df01852318206d6c61810730fc9249b4236b16f702eda765230",
+    "url": "https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2021/1016721/Final%20report%20on%20Guidelines%20on%20internal%20governance%20under%20CRD.pdf"
+  },
+  "eba-gl-srep": {
+    "as_of": "2027-01-01",
+    "bytes": 2824078,
+    "celex": null,
+    "file": "data/raw/eba-gl-srep/eba-gl-srep.pdf",
+    "retrieved": "2026-12-23",
+    "sha256": "5d6a789dcf32f3ec7db69e5af27a17180cd0b48bf23bdafe2cd8cd65f1f21804",
+    "url": "https://www.eba.europa.eu/sites/default/files/2026-06/fd5fbfa1-2efb-4122-8e91-4831469d8150/Final%20Report%20on%20revised%20SREP%20and%20supervisory%20stress%20testing%20Guidelines.pdf"
+  },
+  "eba-gl-stress-testing": {
+    "as_of": "2027-01-01",
+    "bytes": 1239510,
+    "celex": null,
+    "file": "data/raw/eba-gl-stress-testing/eba-gl-stress-testing.pdf",
+    "retrieved": "2026-12-23",
+    "sha256": "1fd3906b7efa55da6359e999eda52cb1aa2321e5f812393e7a61c60944cfc209",
+    "url": "https://www.eba.europa.eu/sites/default/files/documents/10180/2282644/2b604bc8-fd08-4b17-ac4a-cdd5e662b802/Guidelines%20on%20institutions%20stress%20testing%20%28EBA-GL-2018-04%29.pdf"
+  },
+  "ecb-guide-icaap": {
+    "as_of": "2027-01-01",
+    "bytes": 879910,
+    "celex": null,
+    "file": "data/raw/ecb-guide-icaap/ecb-guide-icaap.pdf",
+    "retrieved": "2026-12-23",
+    "sha256": "9475f095e612e89b7200b8371a273fceebbf936b02b1a3f65c6d77c5b9913667",
+    "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides202607_icaap.en.pdf"
+  }
+}

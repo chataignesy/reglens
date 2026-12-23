@@ -1,0 +1,130 @@
+# Additional sources for the MRM framework (same schema as the root sources.yaml).
+#
+# Kept separate on purpose: the root registry drives the published corpus index and the eval
+# fingerprints, and these texts are not indexed. The framework also cites the root registry.
+# Download records are in sources.lock.json next to this file.
+
+eurlex_reuse: &eurlex_reuse >-
+  EUR-Lex content may be reused with acknowledgement of the source (Commission Decision 2011/833/EU).
+  Only the Official Journal version is authentic; consolidated texts are documentation.
+eba_reuse: &eba_reuse >-
+  EBA publications: reproduction generally authorised with the source acknowledged — check the EBA legal notice.
+ecb_reuse: &ecb_reuse >-
+  ECB publications: reproduction generally permitted with the source acknowledged — check the ECB copyright notice.
+
+sources:
+  - id: crd-consolidated
+    short_name: CRD
+    title: Directive 2013/36/EU (CRD), consolidated version including CRD VI amendments
+    issuer: EU (EP & Council)
+    legal_level: L1
+    reference: CELEX 32013L0036 (base act); consolidated versions CELEX 02013L0036-YYYYMMDD
+    celex: 02013L0036
+    consolidated: true
+    articles: ['3', '73-98', '109']
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0036
+    format: html
+    applies_to: all
+    scope: [Definitions, ICAAP, internal governance, treatment of risks, SREP]
+    reuse: *eurlex_reuse
+    verify: false  # version resolved at download for the as-of date
+
+  - id: ai-act-consolidated
+    short_name: AI Act
+    title: Regulation (EU) 2024/1689 (AI Act), consolidated version including the 2026 amendments
+    issuer: EU (EP & Council)
+    legal_level: L1
+    reference: CELEX 32024R1689 (base act); consolidated versions CELEX 02024R1689-YYYYMMDD
+    celex: 02024R1689
+    consolidated: true
+    articles: ['3', '4', '6', '8-27', '72', '73', '86', '113']
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
+    format: html
+    applies_to: all
+    scope: [High-risk AI systems used for creditworthiness of natural persons]
+    reuse: *eurlex_reuse
+    verify: false
+
+  - id: eba-gl-internal-governance
+    short_name: EBA GL internal governance (2026)
+    title: EBA revised Guidelines on internal governance under Directive 2013/36/EU (final report)
+    issuer: EBA
+    legal_level: L3
+    reference: Final report published 5 November 2026, "not yet applicable" on the EBA website (checked 2026-12-23); will replace EBA/GL/2021/05 two months after publication of the translations
+    url: https://www.eba.europa.eu/sites/default/files/2026-11/3c8b1810-c335-499a-803f-6d795ce3d196/Final%20report%20on%20Guidelines%20on%20internal%20governance.pdf
+    format: pdf
+    applies_to: all
+    scope: [Management body, internal control framework, three lines, risk management function]
+    published_on: "2026-11-05"
+    reuse: *eba_reuse
+    verify: true
+
+  - id: eba-gl-internal-governance-2021
+    short_name: EBA GL internal governance (2021)
+    title: EBA Guidelines on internal governance under Directive 2013/36/EU (final report)
+    issuer: EBA
+    legal_level: L3
+    reference: EBA/GL/2021/05, "in force" on the EBA website (checked 2026-12-23); comparison with the 2026 version only
+    url: https://www.eba.europa.eu/sites/default/files/document_library/Publications/Guidelines/2021/1016721/Final%20report%20on%20Guidelines%20on%20internal%20governance%20under%20CRD.pdf
+    format: pdf
+    applies_to: all
+    scope: [Comparison of the paragraphs cited from the 2026 version]
+    application_from: "2021-12-05"
+    reuse: *eba_reuse
+    verify: true
+
+  - id: eba-gl-srep
+    short_name: EBA GL SREP (GL/2026/06)
+    title: EBA revised Guidelines on SREP and supervisory stress testing (final report)
+    issuer: EBA
+    legal_level: L3
+    reference: EBA/GL/2026/06, applies from 1 January 2027; addressed to competent authorities
+    url: https://www.eba.europa.eu/sites/default/files/2026-06/fd5fbfa1-2efb-4122-8e91-4831469d8150/Final%20Report%20on%20revised%20SREP%20and%20supervisory%20stress%20testing%20Guidelines.pdf
+    format: pdf
+    applies_to: all
+    scope: [Model risk within operational risk, credit risk, capital adequacy and governance]
+    published_on: "2026-06-26"
+    application_from: "2027-01-01"
+    reuse: *eba_reuse
+    verify: true
+
+  - id: eba-gl-ecl
+    short_name: EBA GL ECL (GL/2017/06)
+    title: EBA Guidelines on credit risk management practices and accounting for expected credit losses
+    issuer: EBA
+    legal_level: L3
+    reference: EBA/GL/2017/06, status "in force" on the EBA website (checked 2026-12-23)
+    url: https://www.eba.europa.eu/documents/10180/1965596/Guidelines+on+Accounting+for+ECL+%28EBA-GL-2017-06%29_EN.pdf/8a9a9df0-a0cc-406e-a781-7d4fb753495d
+    format: pdf
+    applies_to: all
+    scope: [ECL governance, methodologies, model validation]
+    application_from: "2018-01-01"
+    reuse: *eba_reuse
+    verify: true
+
+  - id: eba-gl-stress-testing
+    short_name: EBA GL stress testing (GL/2018/04)
+    title: EBA Guidelines on institutions' stress testing
+    issuer: EBA
+    legal_level: L3
+    reference: EBA/GL/2018/04, status "applicable" on the EBA website (checked 2026-12-23)
+    url: https://www.eba.europa.eu/sites/default/files/documents/10180/2282644/2b604bc8-fd08-4b17-ac4a-cdd5e662b802/Guidelines%20on%20institutions%20stress%20testing%20%28EBA-GL-2018-04%29.pdf
+    format: pdf
+    applies_to: all
+    scope: [Governance, data and models used in stress testing programmes]
+    application_from: "2019-01-01"
+    reuse: *eba_reuse
+    verify: true
+
+  - id: ecb-guide-icaap
+    short_name: ECB guide to the ICAAP
+    title: ECB Guide to the internal capital adequacy assessment process (July 2026)
+    issuer: ECB Banking Supervision
+    legal_level: supervisory
+    reference: July 2026 release (checked 2026-12-23)
+    url: https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides202607_icaap.en.pdf
+    format: pdf
+    applies_to: SI
+    scope: [Principle 6 (risk quantification and validation) and related principles]
+    reuse: *ecb_reuse
+    verify: true

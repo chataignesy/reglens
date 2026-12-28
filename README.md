@@ -113,15 +113,68 @@ verified quote), matched against the policy clause by clause into a coverage mat
 partial / missing / contradicted) with evidence. It finds all 15 deficiencies planted in the
 policy; see [the results and caveats](docs/results/gap-phase4.md).
 
+## Also included: model risk management framework
+
+A [model risk management framework](docs/mrm-framework/model-risk-management-framework.md) for credit
+risk models, written as a bank policy and based on EU rules as of 1 January 2027
+([Word version](docs/mrm-framework/model-risk-management-framework.docx)). It covers governance, the
+model lifecycle, reporting, and specific standards for IRB, IFRS 9, scoring, collateral valuation,
+ICAAP and AI models. Each requirement is labelled as law, supervisory expectation or the framework's
+own standard, and can be traced to its source in the
+[requirements register](docs/mrm-framework/requirements-register.md).
+
+It is a generic **draft for expert review**, written with AI assistance. A script checks that every
+cited provision exists; interpretation and illustrative thresholds need your own review. Its additional
+sources are kept in a [separate list](docs/mrm-framework/sources.yaml) and are not part of the Q&A.
+
 ## Run it locally
 
+**The regulatory texts are not in this repository.** You download them from the official EU, EBA and
+ECB websites and build the search index on your own computer. This is done once, uses no LLM tokens,
+and takes about an hour or more, most of it waiting for the EBA Q&A pages.
+
+### Before you start
+
+| You need | Why |
+|---|---|
+| [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/) | Get the code and install Python packages (Python 3.12 or later) |
+| [Docker](https://www.docker.com/) | Runs the Postgres database |
+| About 20 GB of free disk space | Python packages 5 GB, local models 7 GB, the rest for Docker, the web UI and data |
+| NVIDIA GPU (recommended) | Embeddings and reranking run locally. Developed on 8 GB of GPU memory; a CPU works but is much slower |
+| [Claude Code](https://code.claude.com/docs) logged in to a Claude subscription, **or** an Anthropic API key | Writes the answers. Not needed to build the index or to search |
+| [Node.js](https://nodejs.org/) 20.9 or later | Only for the web UI |
+
+Developed on Windows 10.
+
+### Install and build the data
+
 ```bash
+git clone https://github.com/chataignesy/reglens.git
+cd reglens
 uv sync --extra ml --extra db --extra api --extra mcp  # Docling, BGE-M3, Postgres client, API, MCP
 docker compose up -d                                   # Postgres + pgvector on 127.0.0.1:5433
-uv run reglens download                                # sources: EU Publications Office, EBA, ECB
-uv run reglens parse && uv run reglens index
+uv run reglens download                                # official texts, about 45 minutes
+uv run reglens parse                                   # split into articles and paragraphs
+uv run reglens index                                   # compute embeddings and publish the index
+```
+
+- **The download is slow on purpose.** The EBA site asks for 10 seconds between requests, and there
+  are about 260 Q&A pages. If it stops, run the same command again: it continues where it left off.
+- **You get the texts in force today.** To get the CRR version used for the results above, run
+  `uv run reglens download --as-of 2026-10-27`. This fixes the version of consolidated EU law only;
+  EBA and ECB documents are always the ones currently published.
+- **`sources.lock.json` changes after a download.** It records the version, date and checksum of each
+  file. That is expected.
+- **The first `parse` and `index` also download the local models.**
+
+Check that it works. The first command needs no LLM; the second uses your Claude subscription:
+
+```bash
+uv run reglens search "downturn LGD"
 uv run reglens ask --route "Can a bank use own LGD estimates for a large corporate under A-IRB?"
 ```
+
+With an API key instead of a subscription, use the web UI below and choose "Your API key".
 
 ### Start the web UI
 
@@ -170,8 +223,6 @@ To stop, press Ctrl+C in the API, inference-service and web terminals, then run 
 
 More on the front end: [web/README.md](web/README.md). The earlier Streamlit UI still works as a fallback
 (`uv sync --extra ui`, then `uv run streamlit run src/reglens/ui/app.py`).
-
-A GPU is recommended for indexing (embeddings and reranker run locally).
 
 **API key:** the web UI takes your own Anthropic API key. It stays in the page's memory (gone on
 reload); with each question it goes from your browser to your local RegLens API, which passes it
